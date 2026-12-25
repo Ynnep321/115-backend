@@ -1,0 +1,15 @@
+{"step": 0, "event": "config", "provider": "nvidia", "model": "nvidia/nemotron-3.5-lightning-30b-a3b", "max_steps": 6, "timeout": 120}
+{"step": 0, "event": "dry_run", "tool": "read_file", "ok": true, "target": "notes.txt", "executed": false}
+{"step": 0, "event": "dry_run", "tool": "http_get", "ok": true, "target": "https://example.com/", "executed": false}
+{"step": 0, "event": "guard_test", "tool": "read_file", "path": "../outside.txt", "ok": false, "error": "path_denied", "reason": "只允許測試目錄的 notes.txt"}
+{"step": 0, "event": "local_test", "tool": "read_file", "path": "notes.txt", "ok": true}
+{"step": 0, "event": "task", "summary": "Use the read_file tool once with path notes.txt. Wait for its result. Then reply with just the five digits from the file. Do not guess the number or use the web."}
+{"step": 1, "event": "model_request", "method": "POST", "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions", "model": "nvidia/nemotron-3.5-lightning-30b-a3b", "messages": 1, "last_role": "user", "tools": ["read_file", "http_get"]}
+{"step": 1, "event": "model_response", "status": 200, "seconds": 1.94}
+{"step": 1, "event": "tool_call", "index": 1, "tool": "read_file", "input": {"path": "notes.txt"}}
+{"step": 1, "event": "tool_result", "index": 1, "tool": "read_file", "ok": true, "code": "31839"}
+{"step": 1, "event": "feedback", "index": 1, "role": "tool", "messages": 3}
+{"step": 2, "event": "model_request", "method": "POST", "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions", "model": "nvidia/nemotron-3.5-lightning-30b-a3b", "messages": 3, "last_role": "tool", "tools": ["read_file", "http_get"]}
+{"step": 2, "event": "model_response", "status": 200, "seconds": 0.5}
+{"step": 2, "event": "final", "matched": true, "code": "31839"}
+{"step": 2, "event": "stop", "reason": "no_tool_calls"}
